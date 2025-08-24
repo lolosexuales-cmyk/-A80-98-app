@@ -1,0 +1,913 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الاعتراف بالخطأ وتقبل النقد</title>
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #f8f9fc;
+            --accent-color: #36b9cc;
+            --text-color: #5a5c69;
+            --light-color: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .wisdom-card {
+            background: linear-gradient(to right, #f3f6f9, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        .mistake-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .exercise {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>رحلة الاعتراف بالخطأ</h1>
+            <p>تطبيق يساعدك على تقبل النقد والاعتراف بالأخطاء</p>
+        </header>
+        
+        <div class="nav">
+            <div class="nav-item active" data-target="home">الرئيسية</div>
+            <div class="nav-item" data-target="wisdom">الحكم اليومية</div>
+            <div class="nav-item" data-target="mistakes">الأخطاء والاعتراف</div>
+            <div class="nav-item" data-target="exercises">تمارين عملية</div>
+            <div class="nav-item" data-target="progress">تقدمي</div>
+        </div>
+        
+        <div id="home" class="content-section active">
+            <h2>مرحباً بك في رحلة الاعتراف بالخطأ</h2>
+            <p>هذا التطبيق صمم خصيصاً لمساعدتك في:</p>
+            <ul>
+                <li>تعلم كيفية تقبل النقد البناء</li>
+                <li>الاعتراف بالأخطاء كجزء من عملية التعلم</li>
+                <li>تطوير مهارة المراجعة الذاتية</li>
+                <li>تحويل الأخطاء إلى فرص للنمو</li>
+            </ul>
+            <div class="wisdom-card">
+                <h3>حكمة اليوم</h3>
+                <p id="daily-wisdom">الرجل الحكيم هو الذي يعترف بأخطائه ويتعلم منها، ولا يكررها مرة أخرى.</p>
+            </div>
+            <button class="btn" onclick="showSection('exercises')">ابدأ رحلتك</button>
+        </div>
+        
+        <div id="wisdom" class="content-section">
+            <h2>حكم وتجارب</h2>
+            <div class="wisdom-card">
+                <h3>من تجارب الحكماء</h3>
+                <p>"الاعتراف بالخطأ فضيلة، والتكبر عن الاعتراف به خطيئة"</p>
+            </div>
+            <div class="wisdom-card">
+                <h3>فائدة الاعتراف بالخطأ</h3>
+                <p>عندما تعترف بخطئك، فإنك تفتح لنفسك باب التعلم والتطور، وتكسب احترام الآخرين.</p>
+            </div>
+            <div class="wisdom-card">
+                <h3>كيف تتعامل مع النقد؟</h3>
+                <p>استمع للنقد بتجرد، وحاول أن تبحث عن الحقيقة فيه حتى لو كان صعباً على نفسك.</p>
+            </div>
+        </div>
+        
+        <div id="mistakes" class="content-section">
+            <h2>سجل الأخطاء والاعترافات</h2>
+            <p>هنا يمكنك تدوين الأخطاء التي تود الاعتراف بها والتعلم منها:</p>
+            
+            <div class="mistake-form">
+                <input type="text" id="mistake-title" placeholder="عنوان الخطأ">
+                <textarea id="mistake-description" placeholder="صف الخطأ الذي حدث" rows="3"></textarea>
+                <textarea id="mistake-learning" placeholder="ماذا تعلمت من هذا الخطأ؟" rows="3"></textarea>
+                <button class="btn" onclick="addMistake()">إضافة الخطأ</button>
+            </div>
+            
+            <div id="mistakes-list">
+                <!-- Mistakes will be added here dynamically -->
+            </div>
+        </div>
+        
+        <div id="exercises" class="content-section">
+            <h2>تمارين عملية</h2>
+            
+            <div class="exercise">
+                <h3>تمرين 1: تحليل الموقف</h3>
+                <p>فكر في موقف最近ي تعرضت فيه للنقد. كيف كان رد فعلك؟</p>
+                <textarea id="exercise1-answer" placeholder="اكتب رد فعلك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(1)">حفظ</button>
+            </div>
+            
+            <div class="exercise">
+                <h3>تمرين 2: وجهة نظر الآخر</h3>
+                <p>حاول أن ترى الموقف من وجهة نظر الشخص الذي انتقدك. ما الذي كان يحاول قوله؟</p>
+                <textarea id="exercise2-answer" placeholder="اكتب تحليلك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(2)">حفظ</button>
+            </div>
+            
+            <div class="exercise">
+                <h3>تمرين 3: الاعتراف الإيجابي</h3>
+                <p>اكتب اعتذاراً أو اعترافاً بخطأ سابق، مع التركيز على الدروس المستفادة.</p>
+                <textarea id="exercise3-answer" placeholder="اكتب اعتذارك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(3)">حفظ</button>
+            </div>
+        </div>
+        
+        <div id="progress" class="content-section">
+            <h2>تتبع تقدمك</h2>
+            <p>استمر في استخدام التطبيق لترى تقدمك في رحلة التعلم:</p>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            
+            <div id="progress-stats">
+                <p>عدد الأخطاء المعترف بها: <span id="mistakes-count">0</span></p>
+                <p>عدد التمارين المكتملة: <span id="exercises-count">0</span></p>
+                <p>عدد الأيام النشطة: <span id="days-count">1</span></p>
+            </div>
+            
+            <div class="wisdom-card">
+                <h3>نصيحة للتقدم</h3>
+                <p>استمر في ممارسة التمارين وتدوين الأخطاء، فالتكرار يساعد في تغيير الأنماط السلوكية.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        const wisdoms = [
+            "الاعتراف بالخطأ لا يقلل من قيمتك، بل يزيد من احترام الآخرين لك.",
+            "من يعترف بخطئه يفتح لنفسه أبواب التطور والنمو.",
+            "الخطأ ليس فشلاً، بل هو فرصة للتعلم إذا اعترفت به وعملت على تصحيحه.",
+            "النقد البناء هدية ثمينة تساعدك على رؤية ما لا تستطيع رؤيته بنفسك.",
+            "التكبر عن الاعتراف بالخطأ هو الخطأ الأكبر."
+        ];
+        
+        let mistakes = [];
+        let exercisesCompleted = 0;
+        let currentDate = new Date().toLocaleDateString();
+        let lastActiveDate = currentDate;
+        let activeDays = 1;
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافةEventListener عناصر التنقل
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    showSection(target);
+                    
+                    // تحديث التنقل
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // تحميل البيانات المحفوظة
+            loadData();
+            
+            // عرض حكمة عشوائية
+            showRandomWisdom();
+            
+            // تحديث شريط التقدم
+            updateProgressBar();
+        });
+        
+        // وظائف التطبيق
+        function showSection(sectionId) {
+            // إخفاء كل الأقسام
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // إظهار القسم المطلوب
+            document.getElementById(sectionId).classList.add('active');
+            
+            // إذا كان قسم التقدم، قم بتحديثه
+            if (sectionId === 'progress') {
+                updateProgressBar();
+            }
+        }
+        
+        function showRandomWisdom() {
+            const randomIndex = Math.floor(Math.random() * wisdoms.length);
+            document.getElementById('daily-wisdom').textContent = wisdoms[randomIndex];
+        }
+        
+        function addMistake() {
+            const title = document.getElementById('mistake-title').value;
+            const description = document.getElementById('mistake-description').value;
+            const learning = document.getElementById('mistake-learning').value;
+            
+            if (title && description) {
+                const mistake = {
+                    id: Date.now(),
+                    title: title,
+                    description: description,
+                    learning: learning,
+                    date: new Date().toLocaleDateString()
+                };
+                
+                mistakes.push(mistake);
+                renderMistakes();
+                saveData();
+                
+                // مسح الحقول
+                document.getElementById('mistake-title').value = '';
+                document.getElementById('mistake-description').value = '';
+                document.getElementById('mistake-learning').value = '';
+                
+                // تحديث التقدم
+                updateProgressBar();
+            } else {
+                alert('يرجى ملء عنوان الخطأ ووصفه على الأقل');
+            }
+        }
+        
+        function renderMistakes() {
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = '';
+            
+            if (mistakes.length === 0) {
+                mistakesList.innerHTML = '<p>لم تقم بإضافة أي أخطاء بعد.</p>';
+                return;
+            }
+            
+            mistakes.forEach(mistake => {
+                const mistakeElement = document.createElement('div');
+                mistakeElement.className = 'mistake-card';
+                mistakeElement.innerHTML = `
+                    <h3>${mistake.title}</h3>
+                    <p><strong>الوصف:</strong> ${mistake.description}</p>
+                    ${mistake.learning ? `<p><strong>الدروس المستفادة:</strong> ${mistake.learning}</p>` : ''}
+                    <p><small>تاريخ الإضافة: ${mistake.date}</small></p>
+                    <button class="btn" onclick="deleteMistake(${mistake.id})">حذف</button>
+                `;
+                mistakesList.appendChild(mistakeElement);
+            });
+        }
+        
+        function deleteMistake(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الخطأ؟')) {
+                mistakes = mistakes.filter(mistake => mistake.id !== id);
+                renderMistakes();
+                saveData();
+                updateProgressBar();
+            }
+        }
+        
+        function saveExercise(exerciseNum) {
+            const answer = document.getElementById(`exercise${exerciseNum}-answer`).value;
+            
+            if (answer) {
+                // في تطبيق حقيقي، سنخزن الإجابات
+                alert('تم حفظ إجابتك بنجاح!');
+                exercisesCompleted++;
+                saveData();
+                updateProgressBar();
+            } else {
+                alert('يرجى كتابة إجابة قبل الحفظ');
+            }
+        }
+        
+        function updateProgressBar() {
+            const totalItems = mistakes.length + exercisesCompleted;
+            const progressPercentage = Math.min(100, totalItems * 5); // 5% لكل خطأ أو تمرين
+            
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            document.getElementById('mistakes-count').textContent = mistakes.length;
+            document.getElementById('exercises-count').textContent = exercisesCompleted;
+            
+            // تحديث عدد الأيام النشطة
+            const today = new Date().toLocaleDateString();
+            if (today !== lastActiveDate) {
+                lastActiveDate = today;
+                activeDays++;
+                document.getElementById('days-count').textContent = activeDays;
+                saveData();
+            }
+        }
+        
+        function saveData() {
+            const data = {
+                mistakes: mistakes,
+                exercisesCompleted: exercisesCompleted,
+                lastActiveDate: lastActiveDate,
+                activeDays: activeDays
+            };
+            
+            localStorage.setItem('mistakesAppData', JSON.stringify(data));
+        }
+        
+        function loadData() {
+            const savedData = localStorage.getItem('mistakesAppData');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                mistakes = data.mistakes || [];
+                exercisesCompleted = data.exercisesCompleted || 0;
+                lastActiveDate = data.lastActiveDate || new Date().toLocaleDateString();
+                activeDays = data.activeDays || 1;
+                
+                renderMistakes();
+                document.getElementById('days-count').textContent = activeDays;
+            }
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الاعتراف بالخطأ وتقبل النقد</title>
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #f8f9fc;
+            --accent-color: #36b9cc;
+            --text-color: #5a5c69;
+            --light-color: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .wisdom-card {
+            background: linear-gradient(to right, #f3f6f9, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        .mistake-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .exercise {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>رحلة الاعتراف بالخطأ</h1>
+            <p>تطبيق يساعدك على تقبل النقد والاعتراف بالأخطاء</p>
+        </header>
+        
+        <div class="nav">
+            <div class="nav-item active" data-target="home">الرئيسية</div>
+            <div class="nav-item" data-target="wisdom">الحكم اليومية</div>
+            <div class="nav-item" data-target="mistakes">الأخطاء والاعتراف</div>
+            <div class="nav-item" data-target="exercises">تمارين عملية</div>
+            <div class="nav-item" data-target="progress">تقدمي</div>
+        </div>
+        
+        <div id="home" class="content-section active">
+            <h2>مرحباً بك في رحلة الاعتراف بالخطأ</h2>
+            <p>هذا التطبيق صمم خصيصاً لمساعدتك في:</p>
+            <ul>
+                <li>تعلم كيفية تقبل النقد البناء</li>
+                <li>الاعتراف بالأخطاء كجزء من عملية التعلم</li>
+                <li>تطوير مهارة المراجعة الذاتية</li>
+                <li>تحويل الأخطاء إلى فرص للنمو</li>
+            </ul>
+            <div class="wisdom-card">
+                <h3>حكمة اليوم</h3>
+                <p id="daily-wisdom">الرجل الحكيم هو الذي يعترف بأخطائه ويتعلم منها، ولا يكررها مرة أخرى.</p>
+            </div>
+            <button class="btn" onclick="showSection('exercises')">ابدأ رحلتك</button>
+        </div>
+        
+        <div id="wisdom" class="content-section">
+            <h2>حكم وتجارب</h2>
+            <div class="wisdom-card">
+                <h3>من تجارب الحكماء</h3>
+                <p>"الاعتراف بالخطأ فضيلة، والتكبر عن الاعتراف به خطيئة"</p>
+            </div>
+            <div class="wisdom-card">
+                <h3>فائدة الاعتراف بالخطأ</h3>
+                <p>عندما تعترف بخطئك، فإنك تفتح لنفسك باب التعلم والتطور، وتكسب احترام الآخرين.</p>
+            </div>
+            <div class="wisdom-card">
+                <h3>كيف تتعامل مع النقد؟</h3>
+                <p>استمع للنقد بتجرد، وحاول أن تبحث عن الحقيقة فيه حتى لو كان صعباً على نفسك.</p>
+            </div>
+        </div>
+        
+        <div id="mistakes" class="content-section">
+            <h2>سجل الأخطاء والاعترافات</h2>
+            <p>هنا يمكنك تدوين الأخطاء التي تود الاعتراف بها والتعلم منها:</p>
+            
+            <div class="mistake-form">
+                <input type="text" id="mistake-title" placeholder="عنوان الخطأ">
+                <textarea id="mistake-description" placeholder="صف الخطأ الذي حدث" rows="3"></textarea>
+                <textarea id="mistake-learning" placeholder="ماذا تعلمت من هذا الخطأ؟" rows="3"></textarea>
+                <button class="btn" onclick="addMistake()">إضافة الخطأ</button>
+            </div>
+            
+            <div id="mistakes-list">
+                <!-- Mistakes will be added here dynamically -->
+            </div>
+        </div>
+        
+        <div id="exercises" class="content-section">
+            <h2>تمارين عملية</h2>
+            
+            <div class="exercise">
+                <h3>تمرين 1: تحليل الموقف</h3>
+                <p>فكر في موقف最近ي تعرضت فيه للنقد. كيف كان رد فعلك؟</p>
+                <textarea id="exercise1-answer" placeholder="اكتب رد فعلك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(1)">حفظ</button>
+            </div>
+            
+            <div class="exercise">
+                <h3>تمرين 2: وجهة نظر الآخر</h3>
+                <p>حاول أن ترى الموقف من وجهة نظر الشخص الذي انتقدك. ما الذي كان يحاول قوله؟</p>
+                <textarea id="exercise2-answer" placeholder="اكتب تحليلك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(2)">حفظ</button>
+            </div>
+            
+            <div class="exercise">
+                <h3>تمرين 3: الاعتراف الإيجابي</h3>
+                <p>اكتب اعتذاراً أو اعترافاً بخطأ سابق، مع التركيز على الدروس المستفادة.</p>
+                <textarea id="exercise3-answer" placeholder="اكتب اعتذارك هنا..." rows="3"></textarea>
+                <button class="btn" onclick="saveExercise(3)">حفظ</button>
+            </div>
+        </div>
+        
+        <div id="progress" class="content-section">
+            <h2>تتبع تقدمك</h2>
+            <p>استمر في استخدام التطبيق لترى تقدمك في رحلة التعلم:</p>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            
+            <div id="progress-stats">
+                <p>عدد الأخطاء المعترف بها: <span id="mistakes-count">0</span></p>
+                <p>عدد التمارين المكتملة: <span id="exercises-count">0</span></p>
+                <p>عدد الأيام النشطة: <span id="days-count">1</span></p>
+            </div>
+            
+            <div class="wisdom-card">
+                <h3>نصيحة للتقدم</h3>
+                <p>استمر في ممارسة التمارين وتدوين الأخطاء، فالتكرار يساعد في تغيير الأنماط السلوكية.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        const wisdoms = [
+            "الاعتراف بالخطأ لا يقلل من قيمتك، بل يزيد من احترام الآخرين لك.",
+            "من يعترف بخطئه يفتح لنفسه أبواب التطور والنمو.",
+            "الخطأ ليس فشلاً، بل هو فرصة للتعلم إذا اعترفت به وعملت على تصحيحه.",
+            "النقد البناء هدية ثمينة تساعدك على رؤية ما لا تستطيع رؤيته بنفسك.",
+            "التكبر عن الاعتراف بالخطأ هو الخطأ الأكبر."
+        ];
+        
+        let mistakes = [];
+        let exercisesCompleted = 0;
+        let currentDate = new Date().toLocaleDateString();
+        let lastActiveDate = currentDate;
+        let activeDays = 1;
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافةEventListener عناصر التنقل
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    showSection(target);
+                    
+                    // تحديث التنقل
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // تحميل البيانات المحفوظة
+            loadData();
+            
+            // عرض حكمة عشوائية
+            showRandomWisdom();
+            
+            // تحديث شريط التقدم
+            updateProgressBar();
+        });
+        
+        // وظائف التطبيق
+        function showSection(sectionId) {
+            // إخفاء كل الأقسام
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // إظهار القسم المطلوب
+            document.getElementById(sectionId).classList.add('active');
+            
+            // إذا كان قسم التقدم، قم بتحديثه
+            if (sectionId === 'progress') {
+                updateProgressBar();
+            }
+        }
+        
+        function showRandomWisdom() {
+            const randomIndex = Math.floor(Math.random() * wisdoms.length);
+            document.getElementById('daily-wisdom').textContent = wisdoms[randomIndex];
+        }
+        
+        function addMistake() {
+            const title = document.getElementById('mistake-title').value;
+            const description = document.getElementById('mistake-description').value;
+            const learning = document.getElementById('mistake-learning').value;
+            
+            if (title && description) {
+                const mistake = {
+                    id: Date.now(),
+                    title: title,
+                    description: description,
+                    learning: learning,
+                    date: new Date().toLocaleDateString()
+                };
+                
+                mistakes.push(mistake);
+                renderMistakes();
+                saveData();
+                
+                // مسح الحقول
+                document.getElementById('mistake-title').value = '';
+                document.getElementById('mistake-description').value = '';
+                document.getElementById('mistake-learning').value = '';
+                
+                // تحديث التقدم
+                updateProgressBar();
+            } else {
+                alert('يرجى ملء عنوان الخطأ ووصفه على الأقل');
+            }
+        }
+        
+        function renderMistakes() {
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = '';
+            
+            if (mistakes.length === 0) {
+                mistakesList.innerHTML = '<p>لم تقم بإضافة أي أخطاء بعد.</p>';
+                return;
+            }
+            
+            mistakes.forEach(mistake => {
+                const mistakeElement = document.createElement('div');
+                mistakeElement.className = 'mistake-card';
+                mistakeElement.innerHTML = `
+                    <h3>${mistake.title}</h3>
+                    <p><strong>الوصف:</strong> ${mistake.description}</p>
+                    ${mistake.learning ? `<p><strong>الدروس المستفادة:</strong> ${mistake.learning}</p>` : ''}
+                    <p><small>تاريخ الإضافة: ${mistake.date}</small></p>
+                    <button class="btn" onclick="deleteMistake(${mistake.id})">حذف</button>
+                `;
+                mistakesList.appendChild(mistakeElement);
+            });
+        }
+        
+        function deleteMistake(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الخطأ؟')) {
+                mistakes = mistakes.filter(mistake => mistake.id !== id);
+                renderMistakes();
+                saveData();
+                updateProgressBar();
+            }
+        }
+        
+        function saveExercise(exerciseNum) {
+            const answer = document.getElementById(`exercise${exerciseNum}-answer`).value;
+            
+            if (answer) {
+                // في تطبيق حقيقي، سنخزن الإجابات
+                alert('تم حفظ إجابتك بنجاح!');
+                exercisesCompleted++;
+                saveData();
+                updateProgressBar();
+            } else {
+                alert('يرجى كتابة إجابة قبل الحفظ');
+            }
+        }
+        
+        function updateProgressBar() {
+            const totalItems = mistakes.length + exercisesCompleted;
+            const progressPercentage = Math.min(100, totalItems * 5); // 5% لكل خطأ أو تمرين
+            
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            document.getElementById('mistakes-count').textContent = mistakes.length;
+            document.getElementById('exercises-count').textContent = exercisesCompleted;
+            
+            // تحديث عدد الأيام النشطة
+            const today = new Date().toLocaleDateString();
+            if (today !== lastActiveDate) {
+                lastActiveDate = today;
+                activeDays++;
+                document.getElementById('days-count').textContent = activeDays;
+                saveData();
+            }
+        }
+        
+        function saveData() {
+            const data = {
+                mistakes: mistakes,
+                exercisesCompleted: exercisesCompleted,
+                lastActiveDate: lastActiveDate,
+                activeDays: activeDays
+            };
+            
+            localStorage.setItem('mistakesAppData', JSON.stringify(data));
+        }
+        
+        function loadData() {
+            const savedData = localStorage.getItem('mistakesAppData');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                mistakes = data.mistakes || [];
+                exercisesCompleted = data.exercisesCompleted || 0;
+                lastActiveDate = data.lastActiveDate || new Date().toLocaleDateString();
+                activeDays = data.activeDays || 1;
+                
+                renderMistakes();
+                document.getElementById('days-count').textContent = activeDays;
+            }
+        }
+    </script>
+</body>
+</html><script>public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        ListView listView = findViewById(R.id.daysListView);
+        String[] days = {"الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, days);
+        listView.setAdapter(adapter);
+
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            Intent intent = new Intent(MainActivity.this, DayActivity.class);
+            intent.putExtra("day", position); // 0 for Monday, 1 for Tuesday, etc.
+            startActivity(intent);
+        });
+    }
+}</script>
